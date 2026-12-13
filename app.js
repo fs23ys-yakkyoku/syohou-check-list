@@ -19,7 +19,7 @@ EX.b=EX.a+"\n"+["- メトホルミン塩酸塩錠２５０ｍｇＭＴ「ＴＥ�
 
 /* ================= 読み込み ================= */
 (async()=>{try{
- const res=await fetch("data.json");if(!res.ok)throw new Error(res.status);
+ const res=await fetch("data.json?v=39c82f6c");if(!res.ok)throw new Error(res.status);
  const rd=res.body.getReader();let got=0;const ch=[];
  for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$("#load").textContent=`データを読み込んでいます… ${(got/1e6).toFixed(1)} MB`}
  const buf=new Uint8Array(got);let o=0;for(const c of ch){buf.set(c,o);o+=c.length}
